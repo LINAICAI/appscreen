@@ -244,7 +244,7 @@ async function generateTitlesWithGoogle(apiKey, images, prompt) {
 function showMagicalTitlesDialog() {
     // Validate screenshots exist
     if (!state.screenshots || state.screenshots.length === 0) {
-        showAppAlert('Please add some screenshots first.', 'info');
+        showAppAlert(typeof window.t === 'function' ? window.t('alert.addScreenshotsFirst') : 'Please add some screenshots first.', 'info');
         return;
     }
 
@@ -254,14 +254,14 @@ function showMagicalTitlesDialog() {
     const apiKey = localStorage.getItem(providerConfig.storageKey);
 
     if (!apiKey) {
-        showAppAlert('Please configure your AI API key in Settings first.', 'error');
+        showAppAlert(typeof window.t === 'function' ? window.t('alert.configureApiKeyFirst') : 'Please configure your AI API key in Settings first.', 'error');
         return;
     }
 
     // Magical Titles 依赖多模态（图像理解），目前仅支持官方适配的国际模型
     const visionProviders = ['anthropic', 'openai', 'google'];
     if (!visionProviders.includes(provider)) {
-        showAppAlert('Magical Titles 目前仅支持 Anthropic Claude、OpenAI GPT 和 Google Gemini 等具备视觉能力的模型。要使用该功能，请在 Settings 中切换到其中一个 Provider。', 'info');
+        showAppAlert(typeof window.t === 'function' ? window.t('alert.magicalVisionOnly') : 'Magical Titles only supports Anthropic Claude, OpenAI GPT, and Google Gemini (vision models). Switch to one of these providers in Settings to use this feature.', 'info');
         return;
     }
 
@@ -324,7 +324,7 @@ async function generateMagicalTitles() {
     }
 
     if (images.length === 0) {
-        await showAppAlert('No screenshot images found. Please upload some screenshots first.', 'error');
+        await showAppAlert(typeof window.t === 'function' ? window.t('alert.noScreenshotImagesFound') : 'No screenshot images found. Please upload some screenshots first.', 'error');
         return;
     }
 
@@ -456,18 +456,18 @@ Write all titles in ${langName}.`;
         progressOverlay.remove();
 
         // Show success message
-        await showAppAlert(`Generated titles for ${Object.keys(titles).length} screenshots in ${langName}!`, 'success');
+        await showAppAlert(typeof window.t === 'function' ? window.t('alert.generatedTitlesSuccess', Object.keys(titles).length, langName) : `Generated titles for ${Object.keys(titles).length} screenshots in ${langName}!`, 'success');
 
     } catch (error) {
         console.error('Magical Titles error:', error);
         progressOverlay.remove();
 
         if (error.message === 'AI_UNAVAILABLE') {
-            await showAppAlert('AI service unavailable. Please check your API key in Settings.', 'error');
+            await showAppAlert(typeof window.t === 'function' ? window.t('alert.aiServiceUnavailable') : 'AI service unavailable. Please check your API key in Settings.', 'error');
         } else if (error instanceof SyntaxError) {
-            await showAppAlert('Failed to parse AI response. Please try again.', 'error');
+            await showAppAlert(typeof window.t === 'function' ? window.t('alert.failedToParseResponse') : 'Failed to parse AI response. Please try again.', 'error');
         } else {
-            await showAppAlert(`Error generating titles: ${error.message}`, 'error');
+            await showAppAlert(typeof window.t === 'function' ? window.t('alert.errorGeneratingTitles', error.message) : `Error generating titles: ${error.message}`, 'error');
         }
     }
 }

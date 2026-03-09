@@ -99,6 +99,346 @@ const state = {
 
 const baseTextDefaults = JSON.parse(JSON.stringify(state.defaults.text));
 
+// UI locale (en / zh) for interface language
+const APP_LOCALE = {
+    'sidebar.project': { en: 'Project', zh: '项目' },
+    'sidebar.screenshots': { en: 'Screenshots', zh: '截图' },
+    'sidebar.editLanguages': { en: 'Edit Languages...', zh: '编辑语言...' },
+    'sidebar.translateAll': { en: 'Translate All...', zh: '全部翻译...' },
+    'sidebar.addScreenshots': { en: 'Add Screenshots', zh: '添加截图' },
+    'sidebar.blankScreen': { en: 'Blank Screen', zh: '空白画面' },
+    'sidebar.defaultProject': { en: 'Default Project', zh: '默认项目' },
+    'sidebar.uploadToGetStarted': { en: 'Upload screenshots to get started', zh: '上传截图以开始' },
+    'sidebar.newProjectTitle': { en: 'New Project', zh: '新建项目' },
+    'sidebar.renameProjectTitle': { en: 'Rename Project', zh: '重命名项目' },
+    'sidebar.deleteProjectTitle': { en: 'Delete Project', zh: '删除项目' },
+    'sidebar.addScreenshotsTitle': { en: 'Drop or click to browse', zh: '拖放或点击选择' },
+    'sidebar.languageTitle': { en: 'Language', zh: '语言' },
+    'sidebar.magicalTitlesTitle': { en: 'Magical Titles - AI-generated headlines', zh: '魔法标题 - AI 生成标题' },
+    'sidebar.settingsTitle': { en: 'Settings', zh: '设置' },
+    'sidebar.blankScreenTitle': { en: 'Add a screen without an image', zh: '添加无图片的空白画面' },
+    'menu.moreOptions': { en: 'More options', zh: '更多选项' },
+    'menu.manageTranslations': { en: 'Manage Translations...', zh: '管理翻译...' },
+    'menu.replaceScreenshot': { en: 'Replace Screenshot...', zh: '替换截图...' },
+    'menu.copyStyleFrom': { en: 'Copy style from...', zh: '从...复制样式' },
+    'menu.applyStyleToAll': { en: 'Apply style to all...', zh: '应用样式到全部...' },
+    'menu.duplicate': { en: 'Duplicate', zh: '复制' },
+    'menu.remove': { en: 'Remove', zh: '移除' },
+    'export.exportCurrentTitle': { en: 'Export current screenshot', zh: '导出当前截图' },
+    'export.exportAllTitle': { en: 'Export all screenshots as ZIP', zh: '导出全部截图为 ZIP' },
+    'settings.title': { en: 'Settings', zh: '设置' },
+    'settings.appearance': { en: 'Appearance', zh: '外观' },
+    'settings.theme.auto': { en: 'Auto', zh: '跟随系统' },
+    'settings.theme.light': { en: 'Light', zh: '浅色' },
+    'settings.theme.dark': { en: 'Dark', zh: '深色' },
+    'settings.language': { en: 'Language', zh: '界面语言' },
+    'settings.locale.en': { en: 'English', zh: 'English' },
+    'settings.locale.zh': { en: '中文', zh: '中文' },
+    'settings.aiProvider': { en: 'AI Translation Provider', zh: 'AI 翻译服务' },
+    'settings.aiProviderDesc': { en: 'Choose which AI provider to use for translations. API keys are stored locally in your browser.', zh: '选择用于翻译的 AI 服务，API 密钥仅保存在本机浏览器中。' },
+    'settings.cancel': { en: 'Cancel', zh: '取消' },
+    'settings.save': { en: 'Save Settings', zh: '保存设置' },
+    'settings.keySaved': { en: '✓ API key saved', zh: '✓ API 密钥已保存' },
+    'settings.model': { en: 'Model', zh: '模型' },
+    'settings.showHideKey': { en: 'Show/hide key', zh: '显示/隐藏密钥' },
+    'settings.apiKeyAnthropic': { en: 'Claude API Key', zh: 'Claude API 密钥' },
+    'settings.apiKeyOpenai': { en: 'OpenAI API Key', zh: 'OpenAI API 密钥' },
+    'settings.apiKeyGoogle': { en: 'Google AI API Key', zh: 'Google AI API 密钥' },
+    'settings.apiKeyDeepseek': { en: 'DeepSeek API Key', zh: 'DeepSeek API 密钥' },
+    'settings.apiKeyMoonshot': { en: 'Moonshot Kimi API Key', zh: '月之暗面 Kimi API 密钥' },
+    'settings.apiKeyQwen': { en: 'Qwen (DashScope) API Key', zh: '通义千问 (DashScope) API 密钥' },
+    'settings.apiKeyGlm': { en: 'GLM (Zhipu) API Key', zh: '智谱 GLM API 密钥' },
+    'settings.getKeyAnthropic': { en: 'Get your API key from Anthropic Console', zh: '在 Anthropic 控制台获取 API 密钥' },
+    'settings.getKeyOpenai': { en: 'Get your API key from OpenAI Platform', zh: '在 OpenAI 平台获取 API 密钥' },
+    'settings.getKeyGoogle': { en: 'Get your API key from Google AI Studio', zh: '在 Google AI Studio 获取 API 密钥' },
+    'settings.getKeyDeepseek': { en: 'Get your API key from DeepSeek Console', zh: '在 DeepSeek 控制台获取 API 密钥' },
+    'settings.getKeyMoonshot': { en: 'Get your API key from Moonshot Console', zh: '在月之暗面控制台获取 API 密钥' },
+    'settings.getKeyQwen': { en: 'Get your API key from DashScope', zh: '在阿里云 DashScope 获取 API 密钥' },
+    'settings.getKeyGlm': { en: 'Get your API key from Zhipu Console', zh: '在智谱开放平台获取 API 密钥' },
+    'about.title': { en: 'App Store Screenshot Generator', zh: 'App Store 截图生成器' },
+    'about.description': { en: 'A free vibe coded tool for creating beautiful App Store screenshots with customizable backgrounds, text overlays, and device frames.', zh: '免费工具，可自定义背景、文案与设备框，制作精美的 App Store 截图。' },
+    'about.createdBy': { en: 'Created by', zh: '作者' },
+    'about.license': { en: 'This project is free and open source under the MIT License.', zh: '本项目基于 MIT 协议开源免费使用。' },
+    'about.liveVersion': { en: 'Live Version', zh: '在线版' },
+    'about.githubRepo': { en: 'GitHub Repo', zh: 'GitHub 仓库' },
+    'common.done': { en: 'Done', zh: '完成' },
+    'common.close': { en: 'Close', zh: '关闭' },
+    'tabs.background': { en: 'Background', zh: '背景' },
+    'tabs.device': { en: 'Device', zh: '设备' },
+    'tabs.text': { en: 'Text', zh: '文案' },
+    'tabs.elements': { en: 'Elements', zh: '元素' },
+    'tabs.popouts': { en: 'Popouts', zh: '浮窗' },
+    'common.cancel': { en: 'Cancel', zh: '取消' },
+    'common.create': { en: 'Create', zh: '创建' },
+    'common.rename': { en: 'Rename', zh: '重命名' },
+    'common.delete': { en: 'Delete', zh: '删除' },
+    'common.apply': { en: 'Apply', zh: '应用' },
+    'common.loading': { en: 'Loading...', zh: '加载中...' },
+    'common.noText': { en: 'No text entered', zh: '未输入文字' },
+    'common.screenshots': { en: 'screenshots', zh: '张截图' },
+    'common.screenshot': { en: 'screenshot', zh: '张截图' },
+    'common.thisProject': { en: 'this project', zh: '此项目' },
+    'alert.cannotDeleteOnlyProject': { en: 'Cannot delete the only project', zh: '不能删除唯一项目' },
+    'alert.couldNotReadProject': { en: 'Could not read project data', zh: '无法读取项目数据' },
+    'alert.pleaseEnterProjectName': { en: 'Please enter a project name', zh: '请输入项目名称' },
+    'alert.addLanguagesFirst': { en: 'Add more languages to your project first (via the language menu).', zh: '请先在语言菜单中为项目添加更多语言。' },
+    'alert.addApiKeyFirst': { en: 'Add your LLM API key in Settings to use AI translation.', zh: '请在设置中配置 AI API 密钥以使用翻译功能。' },
+    'alert.noTextToTranslate': { en: 'No text found. Add headlines or subheadlines first.', zh: '未找到可翻译文案，请先添加标题或副标题。' },
+    'alert.translateSuccess': { en: 'Successfully translated!', zh: '翻译完成！' },
+    'alert.translateSuccessCount': { en: 'Successfully translated {0} text(s)!', zh: '已成功翻译 {0} 处文案！' },
+    'alert.connectionFailed': { en: 'Connection failed. Check your API key in Settings.', zh: '连接失败，请在设置中检查 API 密钥。' },
+    'alert.invalidApiKey': { en: 'Invalid API key. Update it in Settings (gear icon).', zh: 'API 密钥无效，请在设置中更新。' },
+    'alert.translationFailed': { en: 'Translation failed', zh: '翻译失败' },
+    'alert.uploadScreenshotFirst': { en: 'Please upload a screenshot first', zh: '请先上传一张截图' },
+    'alert.uploadScreenshotsFirst': { en: 'Please upload screenshots first', zh: '请先上传截图' },
+    'alert.enterSourceTextFirst': { en: 'Please enter text in the source language first', zh: '请先在源语言中输入文案' },
+    'alert.addScreenshotsFirst': { en: 'Please add some screenshots first.', zh: '请先添加一些截图。' },
+    'alert.configureApiKeyFirst': { en: 'Please configure your AI API key in Settings first.', zh: '请先在设置中配置 AI API 密钥。' },
+    'alert.noScreenshotImagesFound': { en: 'No screenshot images found. Please upload some screenshots first.', zh: '未找到截图图片，请先上传截图。' },
+    'alert.aiServiceUnavailable': { en: 'AI service unavailable. Please check your API key in Settings.', zh: 'AI 服务不可用，请在设置中检查 API 密钥。' },
+    'alert.failedToParseResponse': { en: 'Failed to parse AI response. Please try again.', zh: '解析 AI 返回失败，请重试。' },
+    'alert.errorGeneratingTitles': { en: 'Error generating titles: {0}', zh: '生成标题时出错：{0}' },
+    'alert.magicalVisionOnly': { en: 'Magical Titles only supports Anthropic Claude, OpenAI GPT, and Google Gemini (vision models). Switch to one of these providers in Settings to use this feature.', zh: '魔法标题目前仅支持 Anthropic Claude、OpenAI GPT 和 Google Gemini 等具备视觉能力的模型。请在设置中切换到其中一种服务以使用该功能。' },
+    'alert.generatedTitlesSuccess': { en: 'Generated titles for {0} screenshots in {1}!', zh: '已为 {0} 张截图生成 {1} 语言标题！' },
+    'alert.addMoreLanguages': { en: 'Add more languages to translate to', zh: '请先添加要翻译到的语言' },
+    'alert.translatingTo': { en: 'Translating to {0} language(s) with {1}...', zh: '正在使用 {1} 翻译到 {0} 种语言...' },
+    'alert.translatedTo': { en: '✓ Translated to {0} language(s)', zh: '✓ 已翻译到 {0} 种语言' },
+    'modal.newProject': { en: 'New Project', zh: '新建项目' },
+    'modal.renameProject': { en: 'Rename Project', zh: '重命名项目' },
+    'modal.deleteProjectConfirm': { en: 'Delete project "{0}"? This cannot be undone.', zh: '确定删除项目「{0}」？此操作不可恢复。' },
+    'modal.oldFormatTitle': { en: 'Old Project Format Detected', zh: '检测到旧版项目格式' },
+    'modal.oldFormatMessage': { en: 'This project uses an older format where all screenshots share the same settings. The new format allows each screenshot to have its own background, position, and text settings.', zh: '此项目使用旧格式，所有截图共用同一套设置。新格式下每张截图可单独设置背景、位置和文案。' },
+    'modal.oldFormatQuestion': { en: 'Would you like to convert this project to the new format?', zh: '是否将此项目转换为新格式？' },
+    'modal.keepOldFormat': { en: 'Keep Old Format', zh: '保持旧格式' },
+    'modal.convertProject': { en: 'Convert Project', zh: '转换项目' },
+    'modal.translateTitle': { en: 'Translate', zh: '翻译' },
+    'modal.translateHeadline': { en: 'Headline', zh: '标题' },
+    'modal.translateSubheadline': { en: 'Subheadline', zh: '副标题' },
+    'modal.translateElementText': { en: 'Element Text', zh: '元素文字' },
+    'modal.translateMessage': { en: 'Select a source language and enter translations for each active language.', zh: '选择源语言并为每种语言填写翻译。' },
+    'modal.sourceLanguage': { en: 'Source Language', zh: '源语言' },
+    'modal.autoTranslate': { en: 'Auto-translate with AI', zh: 'AI 自动翻译' },
+    'modal.applyTranslations': { en: 'Apply Translations', zh: '应用翻译' },
+    'modal.projectLanguages': { en: 'Project Languages', zh: '项目语言' },
+    'modal.projectLanguagesDesc': { en: 'Manage the languages available for text in this project.', zh: '管理本项目中可用的文案语言。' },
+    'modal.addLanguage': { en: 'Add a language...', zh: '添加语言...' },
+    'modal.screenshotTranslations': { en: 'Screenshot Translations', zh: '截图翻译' },
+    'modal.screenshotTranslationsDesc': { en: 'Upload localized versions of this screenshot for each language.', zh: '为每种语言上传此截图的本地化版本。' },
+    'modal.exportLanguage': { en: 'Export Screenshots', zh: '导出截图' },
+    'modal.exportLanguageDesc': { en: 'Choose which language versions to export.', zh: '选择要导出的语言版本。' },
+    'modal.exportCurrent': { en: 'Current language only', zh: '仅当前语言' },
+    'modal.exportAll': { en: 'All languages (ZIP)', zh: '全部语言 (ZIP)' },
+    'modal.positionPreset': { en: 'Position Preset', zh: '位置预设' },
+    'modal.projectName': { en: 'Project Name', zh: '项目名称' },
+    'modal.projectNamePlaceholder': { en: 'My App Screenshots', zh: '我的应用截图' },
+    'modal.duplicateFrom': { en: 'Duplicate from', zh: '复制自' },
+    'modal.emptyProject': { en: 'None (empty project)', zh: '无（空项目）' },
+    'modal.deleteProjectTitle': { en: 'Delete Project?', zh: '删除项目？' },
+    'modal.deleteProjectMessage': { en: 'Are you sure you want to delete this project? This cannot be undone.', zh: '确定要删除该项目？此操作不可恢复。' },
+    'modal.applyStyleTitle': { en: 'Apply Style to All?', zh: '应用样式到全部？' },
+    'modal.applyStyleMessage': { en: 'This will copy the background, device, and text settings from this screenshot to all other screenshots. This cannot be undone.', zh: '将把当前截图的背景、设备和文案设置复制到所有其他截图，且不可恢复。' },
+    'modal.applyToAll': { en: 'Apply to All', zh: '应用到全部' },
+    'modal.transferStyle': { en: 'Transfer Style', zh: '复制样式' },
+    'modal.transferStyleDesc': { en: 'Copy background, device, and text settings from another screenshot.', zh: '从另一张截图复制背景、设备和文案设置。' },
+    'modal.magicalTitles': { en: 'Magical Titles', zh: '魔法标题' },
+    'modal.magicalTitlesDesc': { en: 'Generate headlines and subheadlines for all screenshots using AI.', zh: '使用 AI 为所有截图生成标题与副标题。' },
+    'bg.backgroundType': { en: 'Background Type', zh: '背景类型' },
+    'bg.gradient': { en: 'Gradient', zh: '渐变' },
+    'bg.solid': { en: 'Solid', zh: '纯色' },
+    'bg.image': { en: 'Image', zh: '图片' },
+    'bg.gradientPresets': { en: 'Gradient Presets', zh: '渐变预设' },
+    'bg.gradientDirection': { en: 'Gradient Direction', zh: '渐变方向' },
+    'bg.colors': { en: 'Colors', zh: '颜色' },
+    'bg.addColorStop': { en: '+ Add Color Stop', zh: '+ 添加色标' },
+    'bg.backgroundColor': { en: 'Background Color', zh: '背景颜色' },
+    'bg.backgroundImage': { en: 'Background Image', zh: '背景图片' },
+    'bg.clickToUpload': { en: 'Click to upload image', zh: '点击上传图片' },
+    'bg.imageFit': { en: 'Image Fit', zh: '图片适应' },
+    'bg.cover': { en: 'Cover', zh: '覆盖' },
+    'bg.contain': { en: 'Contain', zh: '包含' },
+    'bg.stretch': { en: 'Stretch', zh: '拉伸' },
+    'bg.blur': { en: 'Blur', zh: '模糊' },
+    'bg.overlayColor': { en: 'Overlay Color', zh: '叠加颜色' },
+    'bg.overlayOpacity': { en: 'Overlay Opacity', zh: '叠加不透明度' },
+    'bg.noise': { en: 'Noise', zh: '噪点' },
+    'bg.noiseIntensity': { en: 'Noise Intensity', zh: '噪点强度' },
+    'device.deviceType': { en: 'Device Type', zh: '设备类型' },
+    'device.model2d': { en: '2D', zh: '2D' },
+    'device.model3d': { en: '3D', zh: '3D' },
+    'device.deviceModel': { en: 'Device Model', zh: '设备模型' },
+    'device.rotationX': { en: 'Rotation X (Tilt)', zh: '旋转 X (倾斜)' },
+    'device.rotationY': { en: 'Rotation Y (Turn)', zh: '旋转 Y (转向)' },
+    'device.rotationZ': { en: 'Rotation Z (Roll)', zh: '旋转 Z (滚动)' },
+    'device.screenshotScale': { en: 'Screenshot Scale', zh: '截图缩放' },
+    'device.verticalPosition': { en: 'Vertical Position', zh: '垂直位置' },
+    'device.horizontalPosition': { en: 'Horizontal Position', zh: '水平位置' },
+    'device.frameColor': { en: 'Frame Color', zh: '边框颜色' },
+    'device.cornerRadius': { en: 'Corner Radius', zh: '圆角' },
+    'device.tiltRotation': { en: 'Tilt / Rotation', zh: '倾斜 / 旋转' },
+    'device.shadowColor': { en: 'Shadow Color', zh: '阴影颜色' },
+    'device.shadowBlur': { en: 'Blur', zh: '模糊' },
+    'device.shadowOpacity': { en: 'Opacity', zh: '不透明度' },
+    'device.offsetY': { en: 'Offset Y', zh: '偏移 Y' },
+    'device.offsetX': { en: 'Offset X', zh: '偏移 X' },
+    'device.borderColor': { en: 'Border Color', zh: '边框颜色' },
+    'device.borderWidth': { en: 'Border Width', zh: '边框宽度' },
+    'device.borderOpacity': { en: 'Border Opacity', zh: '边框不透明度' },
+    'device.border': { en: 'Border', zh: '边框' },
+    'device.tip3d': { en: 'Drag the canvas to rotate the 3D device.', zh: '拖动画布可旋转 3D 设备。' },
+    'device.tip3dInteractive': { en: 'Interactive Controls', zh: '交互控制' },
+    'device.tip3dDrag': { en: 'Drag on preview to rotate • Alt+drag to move', zh: '拖拽预览旋转 • Alt+拖拽平移' },
+    'text.headline': { en: 'Headline', zh: '标题' },
+    'text.headlinePlaceholder': { en: 'Your feature headline', zh: '功能标题' },
+    'text.headlineFont': { en: 'Headline Font', zh: '标题字体' },
+    'text.searchFonts': { en: 'Search fonts...', zh: '搜索字体...' },
+    'text.fontWeight': { en: 'Light', zh: '细' },
+    'text.textPosition': { en: 'Text Position', zh: '文案位置' },
+    'text.textOffsetY': { en: 'Text Vertical Offset', zh: '文案垂直偏移' },
+    'text.lineHeight': { en: 'Line Height', zh: '行高' },
+    'text.perLanguageLayout': { en: 'Per-language layout', zh: '按语言单独布局' },
+    'text.positionTop': { en: 'Top', zh: '上方' },
+    'text.positionBottom': { en: 'Bottom', zh: '下方' },
+    'text.subheadline': { en: 'Subheadline', zh: '副标题' },
+    'text.subheadlinePlaceholder': { en: 'Optional subheadline', zh: '可选副标题' },
+    'text.subheadlineFont': { en: 'Subheadline Font', zh: '副标题字体' },
+    'text.subheadlineOpacity': { en: 'Subheadline Opacity', zh: '副标题不透明度' },
+    'text.searchEmoji': { en: 'Search emoji...', zh: '搜索表情...' },
+    'text.searchIcons': { en: 'Search icons...', zh: '搜索图标...' },
+    'elem.elementTitle': { en: 'Element', zh: '元素' },
+    'elem.noElementsYet': { en: 'No elements yet', zh: '暂无元素' },
+    'elem.addGraphicsHint': { en: 'Add graphics, text, emoji, or icons', zh: '添加图形、文字、表情或图标' },
+    'elem.shadow': { en: 'Shadow', zh: '阴影' },
+    'elem.layer': { en: 'Layer', zh: '图层' },
+    'elem.behindScreenshot': { en: 'Behind Screenshot', zh: '截图下方' },
+    'elem.aboveScreenshot': { en: 'Above Screenshot', zh: '截图上方的' },
+    'elem.aboveText': { en: 'Above Text', zh: '文案上方' },
+    'elem.positionX': { en: 'Position X', zh: '位置 X' },
+    'elem.positionY': { en: 'Position Y', zh: '位置 Y' },
+    'elem.size': { en: 'Size', zh: '尺寸' },
+    'elem.rotation': { en: 'Rotation', zh: '旋转' },
+    'elem.opacity': { en: 'Opacity', zh: '不透明度' },
+    'elem.iconColor': { en: 'Icon Color', zh: '图标颜色' },
+    'elem.strokeWidth': { en: 'Stroke Width', zh: '线宽' },
+    'elem.text': { en: 'Text', zh: '文字' },
+    'elem.enterText': { en: 'Enter text', zh: '输入文字' },
+    'elem.font': { en: 'Font', zh: '字体' },
+    'elem.frame': { en: 'Frame', zh: '边框' },
+    'elem.frameNone': { en: 'None', zh: '无' },
+    'elem.frameScale': { en: 'Frame Scale', zh: '边框缩放' },
+    'elem.cropX': { en: 'Crop X', zh: '裁剪 X' },
+    'elem.cropY': { en: 'Crop Y', zh: '裁剪 Y' },
+    'elem.cropWidth': { en: 'Crop Width', zh: '裁剪宽度' },
+    'elem.cropHeight': { en: 'Crop Height', zh: '裁剪高度' },
+    'popout.addPopout': { en: 'Add Popout', zh: '添加浮窗' },
+    'popout.noPopoutsYet': { en: 'No popouts yet', zh: '暂无浮窗' },
+    'popout.cropHint': { en: 'Crop and magnify parts of your screenshot', zh: '裁剪并放大截图局部' },
+    'popout.sourceRegion': { en: 'Source Region', zh: '源区域' },
+    'popout.display': { en: 'Display', zh: '显示' },
+    'export.exportCurrent': { en: 'Export Current', zh: '导出当前' },
+    'export.exportAll': { en: 'Export All', zh: '导出全部' },
+    'export.preparing': { en: 'Preparing export...', zh: '准备导出...' },
+    'export.generatingZip': { en: 'Generating ZIP...', zh: '正在生成 ZIP...' },
+    'export.complete': { en: 'Complete!', zh: '完成！' },
+    'export.allLanguagesDesc': { en: 'Separate folder per language', zh: '每种语言单独文件夹' },
+    'export.exporting': { en: 'Exporting Screenshots', zh: '正在导出截图' },
+    'export.exportingShort': { en: 'Exporting...', zh: '导出中...' },
+    'export.preparingLang': { en: 'Preparing {0} screenshots', zh: '正在准备 {0} 的截图' },
+    'export.preparingAll': { en: 'Preparing all languages', zh: '正在准备全部语言' },
+    'export.screenshotProgress': { en: 'Screenshot {0} of {1}', zh: '截图 {0} / {1}' },
+    'export.langScreenshotProgress': { en: '{0}: Screenshot {1} of {2}', zh: '{0}：截图 {1} / {2}' },
+    'duplicate.title': { en: 'Screenshot Already Exists', zh: '截图已存在' },
+    'duplicate.message': { en: 'A screenshot with this filename already exists. What would you like to do?', zh: '已存在同名截图，请选择操作：' },
+    'duplicate.replace': { en: 'Replace', zh: '替换' },
+    'duplicate.replaceDesc': { en: 'Replace the {0} version', zh: '替换 {0} 版本' },
+    'duplicate.createNew': { en: 'Create New', zh: '新建' },
+    'duplicate.createNewDesc': { en: 'Add as a separate screenshot', zh: '作为新截图添加' },
+    'duplicate.skip': { en: 'Skip', zh: '跳过' },
+    'duplicate.skipDesc': { en: "Don't upload this file", zh: '不上传此文件' },
+    'magical.title': { en: 'Generate Magical Titles', zh: '生成魔法标题' },
+    'magical.message': { en: 'This will use AI to analyze your screenshots and generate marketing headlines and subheadlines for each screen.', zh: '将使用 AI 分析截图并为每张图生成营销标题与副标题。' },
+    'magical.generateTitlesIn': { en: 'Generate titles in', zh: '生成语言' },
+    'magical.generateTitlesBtn': { en: 'Generate Titles', zh: '生成标题' },
+    'magical.screenshotsCount': { en: 'Screenshots', zh: '截图数' },
+    'magical.provider': { en: 'Provider', zh: '服务商' },
+    'preset.centered': { en: 'Centered', zh: '居中' },
+    'preset.bleed': { en: 'Bleed', zh: '出血' },
+    'preset.bleedBottom': { en: 'Bleed Bottom', zh: '底部出血' },
+    'preset.bleedTop': { en: 'Bleed Top', zh: '顶部出血' },
+    'preset.floatCenter': { en: 'Float Center', zh: '居中悬浮' },
+    'preset.floatBottom': { en: 'Float Bottom', zh: '底部悬浮' },
+    'preset.tilt': { en: 'Tilt', zh: '倾斜' },
+    'preset.tiltLeft': { en: 'Tilt Left', zh: '左倾' },
+    'preset.tiltRight': { en: 'Tilt Right', zh: '右倾' },
+    'preset.perspective': { en: 'Perspective', zh: '透视' },
+    'preset.fromLeft': { en: 'From Left', zh: '靠左' },
+    'preset.fromRight': { en: 'From Right', zh: '靠右' },
+    'device.customSize': { en: 'Custom Size', zh: '自定义尺寸' },
+    'device.setDimensions': { en: 'Set dimensions', zh: '设置尺寸' },
+    'customSize.width': { en: 'Width', zh: '宽度' },
+    'customSize.height': { en: 'Height', zh: '高度' },
+    'export.currentOnly': { en: 'Current Language Only', zh: '仅当前语言' },
+    'export.allLanguages': { en: 'All Languages', zh: '全部语言' },
+    'export.allLanguagesDesc': { en: 'Separate folder per language', zh: '每种语言单独文件夹' },
+    'export.exporting': { en: 'Exporting Screenshots', zh: '正在导出截图' },
+    'duplicate.title': { en: 'Screenshot Already Exists', zh: '截图已存在' },
+    'duplicate.message': { en: 'A screenshot with this filename already exists. What would you like to do?', zh: '已存在同名截图，请选择操作：' },
+    'duplicate.existing': { en: 'Existing', zh: '已有' },
+    'duplicate.new': { en: 'New', zh: '新上传' },
+    'duplicate.replace': { en: 'Replace', zh: '替换' },
+    'duplicate.replaceDesc': { en: 'Replace the {0} version', zh: '替换 {0} 版本' },
+    'duplicate.createNew': { en: 'Create New', zh: '新建' },
+    'duplicate.createNewDesc': { en: 'Add as a separate screenshot', zh: '作为新截图添加' },
+    'duplicate.skip': { en: 'Skip', zh: '跳过' },
+    'duplicate.skipDesc': { en: "Don't upload this file", zh: '不上传此文件' }
+};
+
+function t(key, ...substitutes) {
+    const lang = getAppLocale();
+    const entry = APP_LOCALE[key];
+    let str = (entry && entry[lang] !== undefined) ? entry[lang] : key;
+    if (substitutes.length > 0) {
+        str = str.replace(/\{(\d+)\}/g, (_, n) => {
+            const i = Number(n);
+            return i < substitutes.length && substitutes[i] !== undefined ? String(substitutes[i]) : _;
+        });
+    }
+    return str;
+}
+if (typeof window !== 'undefined') window.t = t;
+
+function getAppLocale() {
+    return localStorage.getItem('appLocale') || 'en';
+}
+
+function setAppLocale(lang) {
+    if (lang !== 'en' && lang !== 'zh') return;
+    localStorage.setItem('appLocale', lang);
+    document.documentElement.lang = lang;
+    applyAppLocale();
+}
+
+function applyAppLocale() {
+    const lang = getAppLocale();
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const entry = APP_LOCALE[key];
+        if (entry && entry[lang] !== undefined) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                if (el.placeholder !== undefined) el.placeholder = entry[lang];
+            } else {
+                el.textContent = entry[lang];
+            }
+        }
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        const entry = APP_LOCALE[key];
+        if (entry && entry[lang] !== undefined) el.title = entry[lang];
+    });
+    if (typeof updateScreenshotList === 'function') updateScreenshotList();
+}
+
 // Runtime-only state (not persisted)
 let selectedElementId = null;
 let selectedPopoutId = null;
@@ -1429,7 +1769,7 @@ function updateProjectSelector() {
     // Update trigger display - always use actual state for current project
     document.getElementById('project-trigger-name').textContent = currentProject.name;
     const count = state.screenshots.length;
-    document.getElementById('project-trigger-meta').textContent = `${count} screenshot${count !== 1 ? 's' : ''}`;
+    document.getElementById('project-trigger-meta').textContent = count + ' ' + (count === 1 ? t('common.screenshot') : t('common.screenshots'));
 
     // Build menu options
     projects.forEach(project => {
@@ -1474,6 +1814,7 @@ async function init() {
 
 // Set up event listeners immediately (don't wait for async init)
 function initSync() {
+    applyAppLocale();
     setupEventListeners();
     setupElementEventListeners();
     setupPopoutEventListeners();
@@ -1973,7 +2314,7 @@ function renameProject(newName) {
 // Delete current project
 async function deleteProject() {
     if (projects.length <= 1) {
-        await showAppAlert('Cannot delete the only project', 'info');
+        await showAppAlert(t('alert.cannotDeleteOnlyProject'), 'info');
         return;
     }
 
@@ -2007,7 +2348,7 @@ async function duplicateProject(sourceProjectId, customName) {
         request.onsuccess = async () => {
             const projectData = request.result;
             if (!projectData) {
-                await showAppAlert('Could not read project data', 'error');
+                await showAppAlert(t('alert.couldNotReadProject'), 'error');
                 resolve();
                 return;
             }
@@ -3682,9 +4023,9 @@ function setupEventListeners() {
     });
 
     document.getElementById('new-project-btn').addEventListener('click', () => {
-        document.getElementById('project-modal-title').textContent = 'New Project';
+        document.getElementById('project-modal-title').textContent = t('modal.newProject');
         document.getElementById('project-name-input').value = '';
-        document.getElementById('project-modal-confirm').textContent = 'Create';
+        document.getElementById('project-modal-confirm').textContent = t('common.create');
         document.getElementById('project-modal').dataset.mode = 'new';
 
         const duplicateGroup = document.getElementById('duplicate-from-group');
@@ -3695,7 +4036,7 @@ function setupEventListeners() {
             projects.forEach(p => {
                 const option = document.createElement('option');
                 option.value = p.id;
-                option.textContent = p.name + (p.screenshotCount ? ` (${p.screenshotCount} screenshots)` : '');
+                option.textContent = p.name + (p.screenshotCount ? ' (' + p.screenshotCount + (p.screenshotCount === 1 ? ' ' + t('common.screenshot') : ' ' + t('common.screenshots')) + ')' : '');
                 duplicateSelect.appendChild(option);
             });
         } else {
@@ -3720,9 +4061,9 @@ function setupEventListeners() {
 
     document.getElementById('rename-project-btn').addEventListener('click', () => {
         const project = projects.find(p => p.id === currentProjectId);
-        document.getElementById('project-modal-title').textContent = 'Rename Project';
+        document.getElementById('project-modal-title').textContent = t('modal.renameProject');
         document.getElementById('project-name-input').value = project ? project.name : '';
-        document.getElementById('project-modal-confirm').textContent = 'Rename';
+        document.getElementById('project-modal-confirm').textContent = t('common.rename');
         document.getElementById('project-modal').dataset.mode = 'rename';
         document.getElementById('duplicate-from-group').style.display = 'none';
         document.getElementById('project-modal').classList.add('visible');
@@ -3731,12 +4072,12 @@ function setupEventListeners() {
 
     document.getElementById('delete-project-btn').addEventListener('click', async () => {
         if (projects.length <= 1) {
-            await showAppAlert('Cannot delete the only project', 'info');
+            await showAppAlert(t('alert.cannotDeleteOnlyProject'), 'info');
             return;
         }
         const project = projects.find(p => p.id === currentProjectId);
         document.getElementById('delete-project-message').textContent =
-            `Are you sure you want to delete "${project ? project.name : 'this project'}"? This cannot be undone.`;
+            t('modal.deleteProjectConfirm', project ? project.name : t('common.thisProject'));
         document.getElementById('delete-project-modal').classList.add('visible');
     });
 
@@ -3748,7 +4089,7 @@ function setupEventListeners() {
     document.getElementById('project-modal-confirm').addEventListener('click', async () => {
         const name = document.getElementById('project-name-input').value.trim();
         if (!name) {
-            await showAppAlert('Please enter a project name', 'info');
+            await showAppAlert(t('alert.pleaseEnterProjectName'), 'info');
             return;
         }
 
@@ -3936,10 +4277,13 @@ function setupEventListeners() {
         }
     });
 
-    // About modal
-    document.getElementById('about-btn').addEventListener('click', () => {
-        document.getElementById('about-modal').classList.add('visible');
-    });
+    // About modal (entry may be hidden)
+    const aboutBtn = document.getElementById('about-btn');
+    if (aboutBtn) {
+        aboutBtn.addEventListener('click', () => {
+            document.getElementById('about-modal').classList.add('visible');
+        });
+    }
 
     document.getElementById('about-modal-close').addEventListener('click', () => {
         document.getElementById('about-modal').classList.remove('visible');
@@ -3976,6 +4320,19 @@ function setupEventListeners() {
             applyTheme(btn.dataset.theme);
         });
     });
+
+    // Locale selector (Language) buttons
+    const localeSelector = document.getElementById('locale-selector');
+    if (localeSelector) {
+        localeSelector.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                localeSelector.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const lang = btn.dataset.locale === 'zh' ? 'zh' : 'en';
+                setAppLocale(lang);
+            });
+        });
+    }
 
     // Provider radio buttons
     document.querySelectorAll('input[name="ai-provider"]').forEach(radio => {
@@ -4958,12 +5315,12 @@ function openTranslateModal(target) {
     if (isElement) {
         const el = getSelectedElement();
         if (!el || el.type !== 'text') return;
-        document.getElementById('translate-target-type').textContent = 'Element Text';
+        document.getElementById('translate-target-type').textContent = t('modal.translateElementText');
         languages = state.projectLanguages;
         if (!el.texts) el.texts = {};
         texts = el.texts;
     } else {
-        document.getElementById('translate-target-type').textContent = isHeadline ? 'Headline' : 'Subheadline';
+        document.getElementById('translate-target-type').textContent = isHeadline ? t('modal.translateHeadline') : t('modal.translateSubheadline');
         languages = isHeadline ? text.headlineLanguages : text.subheadlineLanguages;
         texts = isHeadline ? text.headlines : text.subheadlines;
     }
@@ -5078,7 +5435,7 @@ async function aiTranslateAll() {
     }
 
     if (!sourceText.trim()) {
-        setTranslateStatus('Please enter text in the source language first', 'error');
+        setTranslateStatus(t('alert.enterSourceTextFirst'), 'error');
         return;
     }
 
@@ -5086,7 +5443,7 @@ async function aiTranslateAll() {
     const targetLangs = languages.filter(lang => lang !== sourceLang);
 
     if (targetLangs.length === 0) {
-        setTranslateStatus('Add more languages to translate to', 'error');
+        setTranslateStatus(t('alert.addMoreLanguages'), 'error');
         return;
     }
 
@@ -5096,7 +5453,7 @@ async function aiTranslateAll() {
     const apiKey = localStorage.getItem(providerConfig.storageKey);
 
     if (!apiKey) {
-        setTranslateStatus(`Add your LLM API key in Settings to use AI translation.`, 'error');
+        setTranslateStatus(t('alert.addApiKeyFirst'), 'error');
         return;
     }
 
@@ -5110,7 +5467,7 @@ async function aiTranslateAll() {
         <span>Translating...</span>
     `;
 
-    setTranslateStatus(`Translating to ${targetLangs.length} language(s) with ${providerConfig.name}...`, '');
+    setTranslateStatus(t('alert.translatingTo', targetLangs.length, providerConfig.name), '');
 
     // Mark all target items as translating
     targetLangs.forEach(lang => {
@@ -5180,17 +5537,17 @@ Translate to these language codes: ${targetLangs.join(', ')}`;
             }
         });
 
-        setTranslateStatus(`✓ Translated to ${translatedCount} language(s)`, 'success');
+        setTranslateStatus(t('alert.translatedTo', translatedCount), 'success');
 
     } catch (error) {
         console.error('Translation error:', error);
 
         if (error.message === 'Failed to fetch') {
-            setTranslateStatus('Connection failed. Check your API key in Settings.', 'error');
+            setTranslateStatus(t('alert.connectionFailed'), 'error');
         } else if (error.message === 'AI_UNAVAILABLE' || error.message.includes('401') || error.message.includes('403')) {
-            setTranslateStatus('Invalid API key. Update it in Settings (gear icon).', 'error');
+            setTranslateStatus(t('alert.invalidApiKey'), 'error');
         } else {
-            setTranslateStatus('Translation failed: ' + error.message, 'error');
+            setTranslateStatus(t('alert.translationFailed') + ': ' + error.message, 'error');
         }
     } finally {
         btn.disabled = false;
@@ -5409,7 +5766,7 @@ function showTranslateConfirmDialog(providerName) {
 // Translate all text (headlines + subheadlines) from selected source language to all other project languages
 async function translateAllText() {
     if (state.projectLanguages.length < 2) {
-        await showAppAlert('Add more languages to your project first (via the language menu).', 'info');
+        await showAppAlert(t('alert.addLanguagesFirst'), 'info');
         return;
     }
 
@@ -5419,7 +5776,7 @@ async function translateAllText() {
     const apiKey = localStorage.getItem(providerConfig.storageKey);
 
     if (!apiKey) {
-        await showAppAlert('Add your LLM API key in Settings to use AI translation.', 'error');
+        await showAppAlert(t('alert.addApiKeyFirst'), 'error');
         return;
     }
 
@@ -5458,7 +5815,7 @@ async function translateAllText() {
     });
 
     if (textsToTranslate.length === 0) {
-        await showAppAlert(`No text found in ${languageNames[sourceLang] || sourceLang}. Add headlines or subheadlines first.`, 'info');
+        await showAppAlert((languageNames[sourceLang] || sourceLang) + ' — ' + t('alert.noTextToTranslate'), 'info');
         return;
     }
 
@@ -5624,18 +5981,18 @@ Translate to these language codes: ${targetLangs.join(', ')}`;
         // Remove progress overlay
         progressOverlay.remove();
 
-        await showAppAlert(`Successfully translated ${appliedCount} text(s)!`, 'success');
+        await showAppAlert(t('alert.translateSuccessCount', appliedCount), 'success');
 
     } catch (error) {
         console.error('Translation error:', error);
         progressOverlay.remove();
 
         if (error.message === 'Failed to fetch') {
-            await showAppAlert('Connection failed. Check your API key in Settings.', 'error');
+            await showAppAlert(t('alert.connectionFailed'), 'error');
         } else if (error.message === 'AI_UNAVAILABLE' || error.message.includes('401') || error.message.includes('403')) {
-            await showAppAlert('Invalid API key. Update it in Settings (gear icon).', 'error');
+            await showAppAlert(t('alert.invalidApiKey'), 'error');
         } else {
-            await showAppAlert('Translation failed: ' + error.message, 'error');
+            await showAppAlert(t('alert.translationFailed') + ': ' + error.message, 'error');
         }
     }
 }
@@ -5890,6 +6247,15 @@ function openSettingsModal() {
         btn.classList.toggle('active', btn.dataset.theme === savedTheme);
     });
 
+    // Load saved locale and sync locale selector
+    const savedLocale = getAppLocale();
+    const localeSel = document.getElementById('locale-selector');
+    if (localeSel) {
+        localeSel.querySelectorAll('button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.locale === savedLocale);
+        });
+    }
+
     document.getElementById('settings-modal').classList.add('visible');
 }
 
@@ -5905,6 +6271,12 @@ function saveSettings() {
     const themePreference = activeThemeBtn ? activeThemeBtn.dataset.theme : 'auto';
     localStorage.setItem('themePreference', themePreference);
     applyTheme(themePreference);
+
+    // Save interface language
+    const activeLocaleBtn = document.querySelector('#locale-selector button.active');
+    const locale = activeLocaleBtn && activeLocaleBtn.dataset.locale === 'zh' ? 'zh' : 'en';
+    localStorage.setItem('appLocale', locale);
+    applyAppLocale();
 
     // Save selected provider
     const selectedProvider = document.querySelector('input[name="ai-provider"]:checked').value;
@@ -6315,7 +6687,7 @@ function updateScreenshotList() {
         // Show different UI in transfer mode
         const buttonsHtml = isTransferMode ? '' : `
             <div class="screenshot-menu-wrapper">
-                <button class="screenshot-menu-btn" data-index="${index}" title="More options">
+                <button class="screenshot-menu-btn" data-index="${index}" title="${t('menu.moreOptions')}">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                         <circle cx="12" cy="5" r="2"/>
                         <circle cx="12" cy="12" r="2"/>
@@ -6327,7 +6699,7 @@ function updateScreenshotList() {
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2v3M22 22l-5-10-5 10M14 18h6"/>
                         </svg>
-                        Manage Translations...
+                        ${t('menu.manageTranslations')}
                     </button>
                     <button class="screenshot-menu-item screenshot-replace" data-index="${index}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -6335,14 +6707,14 @@ function updateScreenshotList() {
                             <polyline points="17 8 12 3 7 8"/>
                             <line x1="12" y1="3" x2="12" y2="15"/>
                         </svg>
-                        Replace Screenshot...
+                        ${t('menu.replaceScreenshot')}
                     </button>
                     <button class="screenshot-menu-item screenshot-transfer" data-index="${index}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="9" y="9" width="13" height="13" rx="2"/>
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                         </svg>
-                        Copy style from...
+                        ${t('menu.copyStyleFrom')}
                     </button>
                     <button class="screenshot-menu-item screenshot-apply-all" data-index="${index}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -6350,20 +6722,20 @@ function updateScreenshotList() {
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                             <path d="M14 14l2 2 4-4"/>
                         </svg>
-                        Apply style to all...
+                        ${t('menu.applyStyleToAll')}
                     </button>
                     <button class="screenshot-menu-item screenshot-duplicate" data-index="${index}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="9" y="9" width="13" height="13" rx="2"/>
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                         </svg>
-                        Duplicate
+                        ${t('menu.duplicate')}
                     </button>
                     <button class="screenshot-menu-item screenshot-delete danger" data-index="${index}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M18 6L6 18M6 6l12 12"/>
                         </svg>
-                        Remove
+                        ${t('menu.remove')}
                     </button>
                 </div>
             </div>
@@ -8137,7 +8509,7 @@ function hexToRgba(hex, alpha) {
 
 async function exportCurrent() {
     if (state.screenshots.length === 0) {
-        await showAppAlert('Please upload a screenshot first', 'info');
+        await showAppAlert(t('alert.uploadScreenshotFirst'), 'info');
         return;
     }
 
@@ -8152,7 +8524,7 @@ async function exportCurrent() {
 
 async function exportAll() {
     if (state.screenshots.length === 0) {
-        await showAppAlert('Please upload screenshots first', 'info');
+        await showAppAlert(t('alert.uploadScreenshotsFirst'), 'info');
         return;
     }
 
@@ -8202,7 +8574,7 @@ async function exportAllForLanguage(lang) {
 
     // Show progress
     const langName = languageNames[lang] || lang.toUpperCase();
-    showExportProgress('Exporting...', `Preparing ${langName} screenshots`, 0);
+    showExportProgress(t('export.exportingShort'), t('export.preparingLang', langName), 0);
 
     // Save original text languages for each screenshot
     const originalTextLangs = state.screenshots.map(s => ({
@@ -8223,7 +8595,7 @@ async function exportAllForLanguage(lang) {
 
         // Update progress
         const percent = Math.round(((i + 1) / total) * 90); // Reserve 10% for ZIP generation
-        showExportProgress('Exporting...', `Screenshot ${i + 1} of ${total}`, percent);
+        showExportProgress(t('export.exportingShort'), t('export.screenshotProgress', i + 1, total), percent);
 
         await new Promise(resolve => setTimeout(resolve, 100));
 
@@ -8244,10 +8616,10 @@ async function exportAllForLanguage(lang) {
     updateCanvas();
 
     // Generate ZIP
-    showExportProgress('Generating ZIP...', '', 95);
+    showExportProgress(t('export.generatingZip'), '', 95);
     const content = await zip.generateAsync({ type: 'blob' });
 
-    showExportProgress('Complete!', '', 100);
+    showExportProgress(t('export.complete'), '', 100);
     await new Promise(resolve => setTimeout(resolve, 1500));
     hideExportProgress();
 
@@ -8270,7 +8642,7 @@ async function exportAllLanguages() {
     let completedItems = 0;
 
     // Show progress
-    showExportProgress('Exporting...', 'Preparing all languages', 0);
+    showExportProgress(t('export.exportingShort'), t('export.preparingAll'), 0);
 
     // Save original text languages for each screenshot
     const originalTextLangs = state.screenshots.map(s => ({
@@ -8295,7 +8667,7 @@ async function exportAllLanguages() {
 
             completedItems++;
             const percent = Math.round((completedItems / totalItems) * 90); // Reserve 10% for ZIP
-            showExportProgress('Exporting...', `${langName}: Screenshot ${i + 1} of ${totalScreenshots}`, percent);
+            showExportProgress(t('export.exportingShort'), t('export.langScreenshotProgress', langName, i + 1, totalScreenshots), percent);
 
             await new Promise(resolve => setTimeout(resolve, 100));
 
@@ -8318,10 +8690,10 @@ async function exportAllLanguages() {
     updateCanvas();
 
     // Generate ZIP
-    showExportProgress('Generating ZIP...', '', 95);
+    showExportProgress(t('export.generatingZip'), '', 95);
     const content = await zip.generateAsync({ type: 'blob' });
 
-    showExportProgress('Complete!', '', 100);
+    showExportProgress(t('export.complete'), '', 100);
     await new Promise(resolve => setTimeout(resolve, 1500));
     hideExportProgress();
 

@@ -506,11 +506,17 @@ function showDuplicateDialog(params) {
             newName.textContent = params.newName;
         }
 
-        // Set language name in replace description
-        if (langNameEl) {
+        // Set language name in replace description (use t() from app.js if available for i18n)
+        const descEl = document.getElementById('duplicate-replace-desc');
+        if (descEl) {
             const flag = languageFlags[params.detectedLang] || '🏳️';
             const name = languageNames[params.detectedLang] || params.detectedLang.toUpperCase();
-            langNameEl.textContent = `${flag} ${name}`;
+            const label = `${flag} ${name}`;
+            if (typeof window.t === 'function') {
+                descEl.textContent = window.t('duplicate.replaceDesc', label);
+            } else if (langNameEl) {
+                langNameEl.textContent = label;
+            }
         }
 
         // Store params for handlers
