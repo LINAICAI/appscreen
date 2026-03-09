@@ -27,6 +27,16 @@ let currentDeviceModel = 'iphone';
 // Cache for loaded phone models (for rendering different devices in side previews)
 let phoneModelCache = {};  // { deviceType: { model, pivot, screenPlane, baseScale, loaded } }
 
+// Resolve model path to absolute URL so loading works from any base URL (subpath, file, etc.)
+function getModelUrl(relativePath) {
+    if (!relativePath) return relativePath;
+    try {
+        return new URL(relativePath, document.baseURI || window.location.href).href;
+    } catch (e) {
+        return relativePath;
+    }
+}
+
 // Device-specific configurations
 const deviceConfigs = {
     iphone: {
@@ -221,9 +231,10 @@ function loadPhoneModel() {
 
     const config = deviceConfigs[currentDeviceModel] || deviceConfigs.iphone;
     const loader = new THREE.GLTFLoader();
+    const modelUrl = getModelUrl(config.modelPath);
 
     loader.load(
-        config.modelPath,
+        modelUrl,
         (gltf) => {
             phoneModelLoading = false;
             phoneModel = gltf.scene;
@@ -337,11 +348,18 @@ function loadPhoneModel() {
             console.log('Phone model loaded successfully');
         },
         (progress) => {
-            const percent = Math.round(progress.loaded / progress.total * 100);
-            console.log('Loading phone model... ' + percent + '%');
+            if (progress && typeof progress.total === 'number' && progress.total > 0) {
+                const percent = Math.round((progress.loaded || 0) / progress.total * 100);
+                console.log('Loading phone model... ' + percent + '%');
+            }
         },
         (error) => {
+            phoneModelLoading = false;
+            phoneModelLoaded = false;
             console.error('Error loading phone model:', error);
+            if (typeof showAppAlert === 'function') {
+                showAppAlert('3D 模型加载失败。请确认通过本地服务器访问（如 python3 -m http.server 8000），并确保 models 目录下有 .glb 模型文件。', 'error');
+            }
         }
     );
 }
@@ -387,14 +405,17 @@ function switchPhoneModel(deviceType) {
 
     screenMesh = null;
     phoneModelLoaded = false;
+    phoneModelLoading = true;
 
     // Load new model using the config
     const config = deviceConfigs[currentDeviceModel];
     const loader = new THREE.GLTFLoader();
+    const modelUrl = getModelUrl(config.modelPath);
 
     loader.load(
-        config.modelPath,
+        modelUrl,
         (gltf) => {
+            phoneModelLoading = false;
             phoneModel = gltf.scene;
 
             // Center and scale the model
@@ -452,11 +473,18 @@ function switchPhoneModel(deviceType) {
             console.log(deviceType + ' model loaded successfully');
         },
         (progress) => {
-            const percent = Math.round(progress.loaded / progress.total * 100);
-            console.log('Loading ' + deviceType + ' model... ' + percent + '%');
+            if (progress && typeof progress.total === 'number' && progress.total > 0) {
+                const percent = Math.round((progress.loaded || 0) / progress.total * 100);
+                console.log('Loading ' + deviceType + ' model... ' + percent + '%');
+            }
         },
         (error) => {
+            phoneModelLoading = false;
+            phoneModelLoaded = false;
             console.error('Error loading ' + deviceType + ' model:', error);
+            if (typeof showAppAlert === 'function') {
+                showAppAlert('3D 模型加载失败。请确认通过本地服务器访问（如 python3 -m http.server 8000），并确保 models 目录下有 .glb 模型文件。', 'error');
+            }
         }
     );
 }
@@ -475,12 +503,13 @@ function loadCachedPhoneModel(deviceType) {
 
     const config = deviceConfigs[deviceType];
     const loader = new THREE.GLTFLoader();
+    const modelUrl = getModelUrl(config.modelPath);
 
     phoneModelCache[deviceType] = { loading: true, loaded: false };
 
     phoneModelCache[deviceType].loadingPromise = new Promise((resolve, reject) => {
         loader.load(
-            config.modelPath,
+            modelUrl,
             (gltf) => {
                 const model = gltf.scene;
 

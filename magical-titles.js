@@ -258,6 +258,13 @@ function showMagicalTitlesDialog() {
         return;
     }
 
+    // Magical Titles 依赖多模态（图像理解），目前仅支持官方适配的国际模型
+    const visionProviders = ['anthropic', 'openai', 'google'];
+    if (!visionProviders.includes(provider)) {
+        showAppAlert('Magical Titles 目前仅支持 Anthropic Claude、OpenAI GPT 和 Google Gemini 等具备视觉能力的模型。要使用该功能，请在 Settings 中切换到其中一个 Provider。', 'info');
+        return;
+    }
+
     // Update modal info
     document.getElementById('magical-titles-count').textContent = state.screenshots.length;
     document.getElementById('magical-titles-provider').textContent = providerConfig.name;
@@ -291,6 +298,13 @@ async function generateMagicalTitles() {
     const provider = getSelectedProvider();
     const providerConfig = llmProviders[provider];
     const apiKey = localStorage.getItem(providerConfig.storageKey);
+
+    // Safety check in case dialog was not used
+    const visionProviders = ['anthropic', 'openai', 'google'];
+    if (!apiKey || !visionProviders.includes(provider)) {
+        await showAppAlert('Magical Titles 目前仅支持 Anthropic Claude、OpenAI GPT 和 Google Gemini 等具备视觉能力的模型。要使用该功能，请在 Settings 中切换到其中一个 Provider。', 'info');
+        return;
+    }
 
     // Get selected language from dropdown
     const langSelect = document.getElementById('magical-titles-language');
